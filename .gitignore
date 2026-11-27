@@ -1,5 +1,10 @@
 ﻿# APK binary (use GitHub Releases for APK)
 dist/*.apk
+dist/*.idsig
+
+# Reference APK analysis / build tools (not shipped)
+tools/
+audio/
 
 # Build artifacts
 android/app/build/

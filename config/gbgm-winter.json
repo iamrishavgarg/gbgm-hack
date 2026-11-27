@@ -1,0 +1,29 @@
+{
+  "matching_urls": [
+    "https://gbgm.live/",
+    "https://gbgm.live/WinGo/WinGo_30S",
+    "https://gbgm.live/WinGo/WinGo_1M",
+    "https://gbgm.live/WinGo/WinGo_3M",
+    "https://gbgm.live/WinGo/WinGo_5M"
+  ],
+  "matching_predict": "https://gbgm.live/",
+  "matching_deposit": "https://gbgm.live/deposit",
+  "home_url": "https://gbgm.live/",
+  "home_link": "https://gbgm.live/",
+  "login_url": "https://gbgm.live/login",
+  "login_link": "https://gbgm.live/login",
+  "register_url": "https://gbgm.live/register?invite=4164482",
+  "register_link": "https://gbgm.live/register?invite=4164482",
+  "deposit_url": "https://gbgm.live/deposit",
+  "deposit_link": "https://gbgm.live/deposit",
+  "telegram_url": "https://t.me/+5Bj8lyBHQXU2MTA1",
+  "minimum_deposit": 300,
+  "min_deposit": 300,
+  "allowed_numbers": ["9", "8", "7", "6", "0"],
+  "audio_deposit": "https://raw.githubusercontent.com/iamrishavgarg/gbgm-hack/main/assets/audio/deposit.mp3",
+  "audio_login": "https://raw.githubusercontent.com/iamrishavgarg/gbgm-hack/main/assets/audio/login.mp3",
+  "audio_register": "https://raw.githubusercontent.com/iamrishavgarg/gbgm-hack/main/assets/audio/register.mp3",
+  "audio_number": "https://raw.githubusercontent.com/iamrishavgarg/gbgm-hack/main/assets/audio/balance-up.mp3",
+  "audio_home": "https://raw.githubusercontent.com/iamrishavgarg/gbgm-hack/main/assets/audio/home.mp3",
+  "audio_splash": "https://raw.githubusercontent.com/iamrishavgarg/gbgm-hack/main/assets/audio/splash.mp3"
+}
