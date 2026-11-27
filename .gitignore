@@ -3,8 +3,10 @@ dist/*.apk
 dist/*.idsig
 
 # Reference APK analysis / build tools (not shipped)
-tools/
-audio/
+/audio/
+tools/*
+!tools/*.mjs
+!tools/*.ps1
 
 # Build artifacts
 android/app/build/
