@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GBGM Wingo Game Simulator — Hack Test</title>
+<style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { background: #0e0c20; color: #fff; font-family: Inter, system-ui, sans-serif; }
+.gm { position: fixed; inset: 0; z-index: 50; display: flex; justify-content: center; background: rgba(5,4,18,.7); }
+.gm.on .gw { transform: none; }
+.gw { position: relative; width: 100%; max-width: 480px; height: 100%; overflow-y: auto; background: #0e0c20; padding-bottom: 20px; }
+.gmh { padding: 12px; display: flex; align-items: center; gap: 8px; }
+.gti { font-size: 18px; font-weight: 800; color: #ffd54a; }
+.ltm { display: flex; gap: 4px; padding: 8px 12px; }
+.ltm button { background: rgba(255,255,255,.06); border: none; color: rgba(255,255,255,.5); padding: 6px 14px; border-radius: 16px; font-size: 12px; cursor: pointer; }
+.ltm button.on { background: #ffd54a; color: #0e0c20; font-weight: 700; }
+.tkw { padding: 12px; }
+.tkl { display: flex; justify-content: space-between; align-items: center; }
+.tkn { font-size: 14px; color: #fff; }
+.l5 { display: flex; gap: 4px; margin-top: 6px; }
+.lbi { display: inline-block; width: 30px; height: 30px; border-radius: 50%; line-height: 30px; text-align: center; font-weight: 800; font-size: 12px; color: #fff; }
+.lbi.g { background: #1fd16f; } .lbi.r { background: #ff4d5e; } .lbi.v { background: #a45cff; }
+.ltd { display: flex; gap: 2px; }
+.ltd .num { background: rgba(255,255,255,.1); padding: 4px 6px; border-radius: 6px; font-size: 18px; font-weight: 800; min-width: 20px; text-align: center; }
+.pid { font-size: 14px; color: rgba(255,255,255,.5); font-family: monospace; }
+.kbox { padding: 12px; }
+.cbtn { display: flex; gap: 6px; padding: 0 12px; margin-bottom: 8px; }
+.lk { flex: 1; padding: 10px; border: none; border-radius: 10px; color: #fff; font-weight: 700; font-size: 13px; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px; }
+.lk .dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.lk.cg { background: #1fd16f; } .lk.cg .dot { background: #fff; }
+.lk.cv { background: #a45cff; } .lk.cv .dot { background: #fff; }
+.lk.cr { background: #ff4d5e; } .lk.cr .dot { background: #fff; }
+.bgrid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; padding: 0 12px; margin-bottom: 8px; }
+.bb { background: rgba(255,255,255,.06); border: none; padding: 10px; border-radius: 10px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+.bs2 { display: flex; gap: 6px; padding: 0 12px; margin-bottom: 12px; }
+.fb { background: rgba(255,200,87,.15); color: #ffd54a; }
+.fs { background: rgba(100,180,255,.15); color: #64b4ff; }
+.lttb { display: flex; gap: 4px; padding: 8px 12px; }
+.lttb button { background: rgba(255,255,255,.06); border: none; color: rgba(255,255,255,.5); padding: 6px 14px; border-radius: 16px; font-size: 12px; cursor: pointer; }
+.lttb button.on { background: rgba(255,255,255,.12); color: #fff; }
+#ltL { padding: 0 12px; }
+.hh.hw { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4px; padding: 8px 0; color: rgba(255,255,255,.4); font-size: 11px; }
+.hr.hw { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 4px; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,.04); font-size: 12px; }
+.bn2 { width: 24px; height: 24px; border-radius: 50%; line-height: 24px; text-align: center; font-weight: 800; font-size: 11px; color: #fff; }
+.bn2.g { background: #1fd16f; } .bn2.r { background: #ff4d5e; } .bn2.g.v { background: linear-gradient(135deg, #1fd16f 50%, #a45cff 50%); }
+.bn2.r.v { background: linear-gradient(135deg, #ff4d5e 50%, #a45cff 50%); }
+.cds { display: flex; gap: 2px; }
+.cd { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.cd.g { background: #1fd16f; } .cd.r { background: #ff4d5e; } .cd.v { background: #a45cff; }
+.sim-controls { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,.9); padding: 10px; z-index: 999999999; display: flex; gap: 8px; align-items: center; justify-content: center; }
+.sim-controls button { background: #31e6a1; color: #0a0f14; border: none; padding: 8px 16px; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 12px; }
+.sim-controls span { color: #31e6a1; font-size: 11px; }
+</style>
+</head>
+<body>
+<!-- Simulate the GBGM game DOM structure -->
+<div class="gm on">
+<div class="gw">
+  <div class="gmh"><span class="gti">Win Go</span></div>
+  
+  <div class="ltm" id="ltM">
+    <button data-mi="0" class="on"><span>30s</span></button>
+    <button data-mi="1"><span>1 Min</span></button>
+    <button data-mi="2"><span>3 Min</span></button>
+    <button data-mi="3"><span>5 Min</span></button>
+  </div>
+  
+  <div class="tkw">
+    <div class="tkl">
+      <b class="tkn">Win Go <span id="ltML">30s</span></b>
+      <div class="l5" id="ltR"></div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px">
+      <small style="color:rgba(255,255,255,.4)">Time remaining</small>
+      <div class="ltd" id="ltT">
+        <span class="num">0</span><span class="num">0</span><i>:</i><span class="num">2</span><span class="num">5</span>
+      </div>
+    </div>
+    <b class="num pid" id="ltP" style="display:block;margin-top:4px">20261128100010042</b>
+  </div>
+  
+  <div id="ltBets">
+    <div class="cbtn">
+      <button class="lk cg" data-sel="G"><b><i class="dot"></i>Green</b><small class="num">2x</small></button>
+      <button class="lk cv" data-sel="V"><b><i class="dot"></i>Violet</b><small class="num">4.5x</small></button>
+      <button class="lk cr" data-sel="R"><b><i class="dot"></i>Red</b><small class="num">2x</small></button>
+    </div>
+    <div class="bgrid" id="bgrid"></div>
+    <div class="bs2">
+      <button class="lk fb" data-sel="B"><b>Big</b><small class="num">1.96x</small></button>
+      <button class="lk fs" data-sel="S"><b>Small</b><small class="num">1.96x</small></button>
+    </div>
+  </div>
+  
+  <div class="ltl">
+    <div class="lttb">
+      <button data-lt="h" class="on">History</button>
+      <button data-lt="c">Chart</button>
+      <button data-lt="m">My Bets</button>
+    </div>
+    <div id="ltL">
+      <div class="hh hw"><span>Period</span><span>Number</span><span>Big/Small</span><span>Color</span></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<div class="sim-controls">
+  <button id="simNewRound">New Round</button>
+  <button id="simInject">Inject Hack</button>
+  <span id="simInfo">Simulator ready</span>
+</div>
+
+<script>
+// Simulate game state
+var simPeriodBase = 20261128100010000;
+var simPeriodNum = 42;
+var simTimer = 25;
+var simHistory = [];
+var simInterval = null;
+
+function colCls(n) { return n === 0 ? 'r v' : n === 5 ? 'g v' : n % 2 ? 'g' : 'r'; }
+function dotC(n) {
+  return n === 0 ? '<i class="cd r"></i><i class="cd v"></i>' :
+         n === 5 ? '<i class="cd g"></i><i class="cd v"></i>' :
+         '<i class="cd ' + (n % 2 ? 'g' : 'r') + '"></i>';
+}
+
+// Generate ball grid
+(function() {
+  var grid = document.getElementById('bgrid');
+  var h = '';
+  for (var n = 0; n < 10; n++) {
+    var c = colCls(n).split(' ')[0];
+    h += '<button class="bb" data-sel="N' + n + '"><span class="lbi ' + c + '">' + n + '</span></button>';
+  }
+  grid.innerHTML = h;
+})();
+
+// Generate initial history
+function genResult() {
+  return Math.floor(Math.random() * 10);
+}
+
+for (var i = 0; i < 20; i++) {
+  simHistory.push({ period: simPeriodBase + simPeriodNum - i - 1, n: genResult() });
+}
+
+function renderHistory() {
+  var el = document.getElementById('ltL');
+  var h = '<div class="hh hw"><span>Period</span><span>Number</span><span>Big/Small</span><span>Color</span></div>';
+  simHistory.forEach(function(r) {
+    h += '<div class="hr hw"><span class="num">' + r.period + '</span>' +
+         '<span class="bn2 ' + colCls(r.n) + '">' + r.n + '</span>' +
+         '<span>' + (r.n >= 5 ? 'Big' : 'Small') + '</span>' +
+         '<span class="cds">' + dotC(r.n) + '</span></div>';
+  });
+  el.innerHTML = h;
+}
+
+function renderLast5() {
+  var el = document.getElementById('ltR');
+  var h = '';
+  for (var i = 0; i < 5 && i < simHistory.length; i++) {
+    var c = colCls(simHistory[i].n).split(' ')[0];
+    h += '<span class="lbi ' + c + ' s30">' + simHistory[i].n + '</span>';
+  }
+  el.innerHTML = h;
+}
+
+function tickTimer() {
+  simTimer--;
+  if (simTimer < 0) {
+    simTimer = 29;
+    simPeriodNum++;
+    var n = genResult();
+    simHistory.unshift({ period: simPeriodBase + simPeriodNum - 1, n: n });
+    if (simHistory.length > 30) simHistory.pop();
+    renderHistory();
+    renderLast5();
+    document.getElementById('simInfo').textContent = 'Result: ' + n + ' (' + (n >= 5 ? 'BIG' : 'SMALL') + ')';
+  }
+  
+  var m = Math.floor(simTimer / 60), s = simTimer % 60;
+  document.getElementById('ltT').innerHTML = 
+    '<span class="num">' + Math.floor(m/10) + '</span><span class="num">' + (m%10) + '</span>' +
+    '<i>:</i><span class="num">' + Math.floor(s/10) + '</span><span class="num">' + (s%10) + '</span>';
+  document.getElementById('ltP').textContent = simPeriodBase + simPeriodNum;
+}
+
+renderHistory();
+renderLast5();
+simInterval = setInterval(tickTimer, 1000);
+
+// Sim controls
+document.getElementById('simNewRound').addEventListener('click', function() {
+  simTimer = 0;
+  tickTimer();
+});
+
+document.getElementById('simInject').addEventListener('click', function() {
+  var s = document.createElement('script');
+  s.src = '../dist/gbgm-hack.inject.js';
+  document.head.appendChild(s);
+  document.getElementById('simInfo').textContent = 'Hack injected!';
+});
+
+// Fake login token for testing
+localStorage.setItem('shaan_auth', JSON.stringify({ tok: 'test_token_sim' }));
+localStorage.removeItem('ds_install_ts');
+localStorage.removeItem('ds_said_start');
+localStorage.removeItem('ds_said_home');
+localStorage.removeItem('ds_said_unlock');
+localStorage.setItem('shaan_dep_total', '500'); // above threshold
+</script>
+</body>
+</html>
