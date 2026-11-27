@@ -6,7 +6,7 @@ Bilkul alag standalone hack project. `GBGMGame`, `GangaGame`, `DAAO` ya kisi bhi
 
 - **Local:** `dist\GBGM-Hack-Winter.apk` (10.63 MB, debug signed)
 - **Download:** https://github.com/iamrishavgarg/gbgm-hack/releases/download/v2.2/GBGM-Hack-Winter-v2.2.apk
-- **SHA256:** `A490473C4685AA9255B7AD98564D45C982FD1B8105151F4C7C57B1B04D6968A2`
+- **SHA256:** `760B8F1941DAABE5CFFAB3530B35CB064B32BB23E2D22766AD66EFABD941F47C`
 
 ## Landing page
 
