@@ -1,0 +1,33 @@
+{
+  "invite": "4164482",
+  "startUrl": "https://gbgm.live/register?invite=4164482",
+  "pack": "aurora",
+  "threshold": 300,
+  "currency": "INR",
+  "forceRegister": true,
+  "panelHeight": 150,
+  "push": ".gm",
+  "depositUrl": "/deposit",
+  "resultRows": "#ltL .hr.hw",
+  "gameHost": ".gm",
+  "balance": ".balv",
+  "inviteInput": "#reg [data-f=\"invite\"] input",
+  "tabs": "#tabs",
+  "depositEndpoint": "/api/ds.php",
+  "trackEndpoint": "/api/track.php",
+  "pollMs": 12000,
+  "copy": {
+    "start": "इस हैक मोड को एक्टिव करने के लिए नए नंबर से अकाउंट रजिस्टर करें। आप पुराने अकाउंट पर हैक एक्टिव नहीं कर सकते।",
+    "startRoman": "Is hack mode ko active karne ke liye naye number se account register karein.",
+    "home": "आपका नया अकाउंट बन चुका है। अकाउंट एक्टिव करने के लिए 300 रुपये डिपॉज़िट करें।",
+    "homeRoman": "Aapka naya account ban chuka hai. Account active karne ke liye teen sau rupay deposit karein.",
+    "low": "आपका बैलेंस कम है। हैक को एक्टिव करने के लिए 300 रुपये डिपॉज़िट करें।",
+    "lowRoman": "Aapka balance kam hai. Hack ko active karne ke liye teen sau rupay deposit karein.",
+    "old": "यह पुराना अकाउंट है। हैक मोड चालू करने के लिए नए नंबर से रजिस्टर करें।",
+    "oldRoman": "Yeh purana account hai. Hack mode chaloo karne ke liye naye number se register karein."
+  },
+  "audio": {
+    "base": "",
+    "map": {}
+  }
+}

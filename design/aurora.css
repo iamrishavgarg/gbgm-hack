@@ -1,0 +1,537 @@
+/* ============================================================
+   GBGM AURORA — premium visual layer
+   Loaded AFTER design/premium.css. No HTML/JS logic touched.
+   Palette: ink navy + mint + gold + violet
+   ============================================================ */
+
+:root {
+  --au-bg: #070b12;
+  --au-bg-2: #0a1019;
+  --au-surface: #0f1724;
+  --au-surface-2: #121c2b;
+  --au-line: rgba(255, 255, 255, .08);
+  --au-ink: #f4f8fb;
+  --au-muted: #8b9db3;
+  --au-mint: #31e6a1;
+  --au-mint-2: #0bbf7a;
+  --au-gold: #ffc857;
+  --au-violet: #7c5cff;
+
+  --da-bg: var(--au-bg);
+  --da-panel: var(--au-surface);
+  --da-raised: var(--au-surface-2);
+  --da-line: var(--au-line);
+  --da-muted: var(--au-muted);
+  --da-green: var(--au-mint);
+  --da-purple: #c9bcff;
+  --nr-bg: var(--au-bg);
+  --nr-s1: var(--au-surface);
+  --nr-s2: var(--au-surface-2);
+  --nr-grn: var(--au-mint);
+  --lime: var(--au-mint);
+}
+
+html body.GBGM,
+html body.GBGM .app {
+  background: transparent !important;
+  color: var(--au-ink);
+}
+
+html body.GBGM {
+  background:
+    radial-gradient(1100px 620px at 8% -12%, rgba(49, 230, 161, .18), transparent 60%),
+    radial-gradient(900px 540px at 102% -4%, rgba(124, 92, 255, .17), transparent 58%),
+    radial-gradient(760px 520px at 50% 112%, rgba(255, 200, 87, .07), transparent 62%),
+    var(--au-bg) !important;
+  background-attachment: fixed !important;
+}
+
+html body.GBGM .app {
+  max-width: 480px !important;
+  border: 0 !important;
+}
+
+/* ---------------- header ---------------- */
+html body.GBGM .lh {
+  height: 68px !important;
+  padding: calc(env(safe-area-inset-top) + 10px) 14px 10px !important;
+  background: linear-gradient(180deg, rgba(9, 14, 23, .97), rgba(9, 14, 23, .82)) !important;
+  border-bottom: 1px solid var(--au-line) !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .32) !important;
+  -webkit-backdrop-filter: blur(18px) saturate(140%) !important;
+  backdrop-filter: blur(18px) saturate(140%) !important;
+}
+
+html body.GBGM .logo .swWm {
+  background: linear-gradient(102deg, #ffffff 4%, #c7ffea 54%, #31e6a1 100%);
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  color: transparent !important;
+  font-weight: 950 !important;
+  letter-spacing: -1.1px !important;
+}
+
+html body.GBGM .balc {
+  background: linear-gradient(135deg, rgba(49, 230, 161, .16), rgba(124, 92, 255, .12)) !important;
+  border: 1px solid rgba(49, 230, 161, .24) !important;
+  border-radius: 999px !important;
+  padding: 0 10px !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .08) !important;
+}
+
+html body.GBGM .balc .balv {
+  color: #d9fff1 !important;
+  font-weight: 850 !important;
+}
+
+html body.GBGM .gdep.gplus {
+  background: linear-gradient(135deg, #39f0ad, #0bbf7a) !important;
+  color: #03140d !important;
+  box-shadow: 0 8px 22px rgba(49, 230, 161, .26) !important;
+}
+
+html body.GBGM .gbell {
+  color: #b9c8d8 !important;
+}
+
+/* ---------------- deposit / withdraw ---------------- */
+html body.GBGM .hfin {
+  gap: 10px !important;
+  padding: 10px 12px 2px !important;
+}
+
+html body.GBGM .hfb {
+  height: 48px !important;
+  border-radius: 16px !important;
+  font-size: 14px !important;
+  font-weight: 850 !important;
+  letter-spacing: .2px !important;
+}
+
+html body.GBGM .hfb.dep {
+  background: linear-gradient(135deg, #39f0ad 0%, #0bbf7a 72%) !important;
+  color: #03140d !important;
+  box-shadow: 0 14px 30px rgba(49, 230, 161, .24), inset 0 1px 0 rgba(255, 255, 255, .35) !important;
+}
+
+html body.GBGM .hfb.wd {
+  background: linear-gradient(135deg, rgba(255, 200, 87, .13), rgba(255, 255, 255, .03)) !important;
+  color: #ffdc8a !important;
+  border: 1px solid rgba(255, 200, 87, .28) !important;
+}
+
+/* ---------------- categories ---------------- */
+html body.GBGM .cats {
+  background: rgba(7, 11, 18, .9) !important;
+  border-bottom: 1px solid var(--au-line) !important;
+  padding: 10px 12px !important;
+  gap: 7px !important;
+}
+
+html body.GBGM .cats .ct {
+  height: 40px !important;
+  border-radius: 12px !important;
+  background: rgba(255, 255, 255, .035) !important;
+  border: 1px solid transparent !important;
+  color: var(--au-muted) !important;
+  font-weight: 750 !important;
+}
+
+html body.GBGM .cats .ct.on {
+  background: linear-gradient(135deg, rgba(49, 230, 161, .22), rgba(49, 230, 161, .05)) !important;
+  color: #8affd8 !important;
+  border-color: rgba(49, 230, 161, .3) !important;
+  box-shadow: 0 0 22px rgba(49, 230, 161, .08) !important;
+}
+
+html body.GBGM .cats .cs {
+  background: rgba(255, 255, 255, .04) !important;
+  border: 1px solid var(--au-line) !important;
+}
+
+/* ---------------- announcement ---------------- */
+html body.GBGM .ann {
+  background: linear-gradient(90deg, rgba(255, 200, 87, .13), rgba(255, 200, 87, .04)) !important;
+  border: 1px solid rgba(255, 200, 87, .17) !important;
+  color: #ffe6a8 !important;
+  border-radius: 12px !important;
+}
+
+/* ---------------- hero slider ---------------- */
+html body.GBGM .sld {
+  margin: 12px 12px 0 !important;
+}
+
+html body.GBGM .sld .bn {
+  border-radius: 20px !important;
+  overflow: hidden !important;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, .45), inset 0 0 0 1px rgba(255, 255, 255, .06) !important;
+}
+
+html body.GBGM .dots {
+  margin-top: 12px !important;
+}
+
+html body.GBGM .dots button {
+  background: rgba(255, 255, 255, .24) !important;
+  height: 5px !important;
+  border-radius: 99px !important;
+  transition: width .2s, background .2s !important;
+}
+
+html body.GBGM .dots button.on {
+  width: 20px !important;
+  background: var(--au-mint) !important;
+}
+
+/* ---------------- section headings ---------------- */
+html body.GBGM .sh {
+  margin: 28px 16px 14px !important;
+  align-items: center !important;
+}
+
+html body.GBGM .sh h2 {
+  font-size: 18px !important;
+  font-weight: 850 !important;
+  letter-spacing: .4px !important;
+  text-transform: uppercase !important;
+  color: #fff !important;
+}
+
+html body.GBGM .sh h2::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 16px;
+  margin-right: 9px;
+  border-radius: 99px;
+  vertical-align: -2px;
+  background: linear-gradient(180deg, var(--au-mint), var(--au-violet));
+  box-shadow: 0 0 12px rgba(49, 230, 161, .5);
+}
+
+html body.GBGM .sh h2 .ti {
+  color: var(--au-mint) !important;
+}
+
+html body.GBGM .sh small {
+  color: var(--au-muted) !important;
+  font-size: 10px !important;
+  font-weight: 750 !important;
+  letter-spacing: 1px !important;
+  text-transform: uppercase !important;
+}
+
+/* ---------------- jackpot ---------------- */
+html body.GBGM .jpc {
+  background: linear-gradient(135deg, #2a1a04 0%, #6b4600 48%, #1a1205 100%) !important;
+  border: 1px solid rgba(255, 200, 87, .36) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, .42), 0 0 34px rgba(255, 200, 87, .12) !important;
+}
+
+html body.GBGM .jpk,
+html body.GBGM .jpv em,
+html body.GBGM .jpv .dg {
+  color: #ffd76a !important;
+}
+
+html body.GBGM .jpv .dg {
+  background: #3a2400 !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .12) !important;
+}
+
+html body.GBGM .jpb {
+  background: #ffd76a !important;
+  color: #2a1700 !important;
+}
+
+/* ---------------- game cards ---------------- */
+html body.GBGM .sq {
+  border-radius: 16px !important;
+  background-image: linear-gradient(160deg, rgba(255, 255, 255, .07), transparent 44%, rgba(0, 0, 0, .3)) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06), 0 10px 22px rgba(0, 0, 0, .22) !important;
+}
+
+html body.GBGM .sq::after {
+  height: 58% !important;
+  background: linear-gradient(0deg, rgba(2, 6, 12, .9), rgba(2, 6, 12, 0)) !important;
+}
+
+html body.GBGM .sq .sqn b {
+  font-weight: 900 !important;
+  letter-spacing: .4px !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .55) !important;
+}
+
+html body.GBGM .sq .sqn small {
+  color: #9fffe0 !important;
+  letter-spacing: 1.3px !important;
+}
+
+html body.GBGM .hot .sq {
+  flex: 0 0 42% !important;
+}
+
+html body.GBGM .og {
+  gap: 12px 10px !important;
+}
+
+@media (hover: hover) {
+  html body.GBGM .sq:hover {
+    transform: translateY(-4px) scale(1.01) !important;
+    box-shadow: 0 18px 38px rgba(0, 0, 0, .38), inset 0 0 0 1px rgba(49, 230, 161, .22) !important;
+  }
+}
+
+/* ---------------- live bets ---------------- */
+html body.GBGM .live {
+  background: linear-gradient(160deg, #0e1724, #090e16) !important;
+  border: 1px solid var(--au-line) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, .24) !important;
+}
+
+html body.GBGM .lvt {
+  background: rgba(255, 255, 255, .03) !important;
+  border-radius: 12px !important;
+}
+
+html body.GBGM .lvt button.on {
+  background: rgba(49, 230, 161, .16) !important;
+  color: #8affd8 !important;
+}
+
+html body.GBGM .ldot {
+  background: var(--au-mint) !important;
+  box-shadow: 0 0 0 4px rgba(49, 230, 161, .12) !important;
+}
+
+/* ---------------- bottom nav ---------------- */
+html body.GBGM .bnav.bnav::before {
+  background: rgba(7, 11, 18, .93) !important;
+  border-top: 1px solid var(--au-line) !important;
+  box-shadow: 0 -14px 38px rgba(0, 0, 0, .45) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  backdrop-filter: blur(18px) !important;
+}
+
+html body.GBGM .bnav a {
+  color: #7d8fa1 !important;
+}
+
+html body.GBGM .bnav a.on {
+  color: #fff !important;
+}
+
+html body.GBGM .bnav a.on > svg.i {
+  background: linear-gradient(135deg, var(--au-mint), var(--au-mint-2)) !important;
+  color: #04140d !important;
+  box-shadow: 0 0 24px rgba(49, 230, 161, .3) !important;
+}
+
+html body.GBGM .bnav .spin .ring {
+  background: var(--au-bg) !important;
+}
+
+/* ---------------- footer & sheets ---------------- */
+html body.GBGM .ftr {
+  color: #6d7f92 !important;
+  border-top: 1px solid var(--au-line) !important;
+}
+
+html body.GBGM .bs {
+  background: linear-gradient(180deg, #111b2a, #080d15) !important;
+  border: 1px solid var(--au-line) !important;
+}
+
+html body.GBGM .bs h3 {
+  color: #fff !important;
+}
+
+/* ---------------- login ---------------- */
+html body.da-login .app {
+  background: transparent !important;
+  max-width: 480px !important;
+}
+
+html body.da-login:not(.da-reg) .hero {
+  height: 228px !important;
+  background:
+    radial-gradient(120% 110% at 82% -10%, rgba(49, 230, 161, .38), transparent 56%),
+    radial-gradient(110% 110% at 8% 110%, rgba(124, 92, 255, .32), transparent 58%),
+    linear-gradient(160deg, #0c1420 0%, #070b12 100%) !important;
+  border-radius: 0 0 28px 28px !important;
+  box-shadow: 0 24px 50px rgba(0, 0, 0, .35) !important;
+}
+
+html body.da-login.da-reg .hero {
+  background:
+    radial-gradient(120% 110% at 82% -10%, rgba(49, 230, 161, .32), transparent 56%),
+    radial-gradient(110% 110% at 8% 110%, rgba(124, 92, 255, .28), transparent 58%),
+    linear-gradient(160deg, #0c1420 0%, #070b12 100%) !important;
+}
+
+html body.da-login .da-auth-art {
+  color: #f4f8fb !important;
+}
+
+html body.da-login .da-auth-art .da-kicker {
+  color: #8affd8 !important;
+}
+
+html body.da-login .da-auth-art h2 {
+  color: #fff !important;
+  text-shadow: 0 10px 30px rgba(0, 0, 0, .35) !important;
+}
+
+html body.da-login .da-auth-art p {
+  color: #a9b9c9 !important;
+}
+
+html body.da-login .sheet {
+  background: transparent !important;
+  color: var(--au-ink) !important;
+}
+
+html body.da-login .head h1 {
+  color: #fff !important;
+}
+
+html body.da-login .head p {
+  color: var(--au-muted) !important;
+}
+
+html body.da-login .tabs {
+  background: rgba(255, 255, 255, .04) !important;
+  border: 1px solid var(--au-line) !important;
+  border-radius: 14px !important;
+}
+
+html body.da-login .tabs button {
+  color: #8b9db3 !important;
+}
+
+html body.da-login .tabs button.on {
+  color: #fff !important;
+}
+
+html body.da-login .tabs .thumb {
+  background: linear-gradient(135deg, rgba(49, 230, 161, .24), rgba(49, 230, 161, .08)) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 0 22px rgba(49, 230, 161, .1) !important;
+}
+
+html body.da-login .f > label {
+  color: #c6d3df !important;
+}
+
+html body.da-login .box {
+  min-height: 52px !important;
+  background: rgba(255, 255, 255, .04) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255, 255, 255, .1) !important;
+  border-radius: 12px !important;
+  box-shadow: none !important;
+}
+
+html body.da-login .box:focus-within {
+  border-color: rgba(49, 230, 161, .45) !important;
+  box-shadow: 0 0 0 3px rgba(49, 230, 161, .1) !important;
+}
+
+html body.da-login input {
+  color: #fff !important;
+}
+
+html body.da-login input::placeholder {
+  color: #6f8092 !important;
+}
+
+html body.da-login .go {
+  background: linear-gradient(135deg, #39f0ad, #0bbf7a) !important;
+  color: #03140d !important;
+  border-radius: 14px !important;
+  box-shadow: 0 14px 30px rgba(49, 230, 161, .22) !important;
+  font-weight: 850 !important;
+}
+
+html body.da-login .link {
+  color: var(--au-mint) !important;
+}
+
+html body.da-login .terms,
+html body.da-login .row,
+html body.da-login .alt {
+  color: #9fb0c2 !important;
+}
+
+/* ---------------- account ---------------- */
+html body.GBGM #v-profile .hd.ph {
+  background: linear-gradient(135deg, #0e2a22, #0b1220 58%, #1a1030) !important;
+  border-bottom: 1px solid var(--au-line) !important;
+  box-shadow: 0 20px 44px rgba(0, 0, 0, .28) !important;
+}
+
+html body.GBGM #v-profile .pbal {
+  background: linear-gradient(135deg, #101b2a, #0b111b) !important;
+  border: 1px solid var(--au-line) !important;
+  border-radius: 20px !important;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .26) !important;
+}
+
+html body.GBGM #v-profile .pbal .amt {
+  color: #eafff7 !important;
+  font-weight: 850 !important;
+}
+
+html body.GBGM .pbtn2 .b1,
+html body.GBGM .btn.pr {
+  background: linear-gradient(135deg, #39f0ad, #0bbf7a) !important;
+  color: #03140d !important;
+}
+
+html body.GBGM .pbtn2 .b2 {
+  background: rgba(255, 255, 255, .06) !important;
+  color: #ffdc8a !important;
+  border: 1px solid rgba(255, 200, 87, .22) !important;
+}
+
+html body.GBGM .card {
+  background: linear-gradient(160deg, #101a28, #0a1019) !important;
+  border: 1px solid var(--au-line) !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, .22) !important;
+}
+
+html body.GBGM .sg button {
+  background: rgba(255, 255, 255, .04) !important;
+  border: 1px solid var(--au-line) !important;
+  border-radius: 14px !important;
+}
+
+html body.GBGM .pcbar {
+  background: rgba(255, 255, 255, .1) !important;
+}
+
+html body.GBGM .pcbar i {
+  background: linear-gradient(90deg, var(--au-mint), #9effd9) !important;
+  box-shadow: 0 0 14px rgba(49, 230, 161, .35) !important;
+}
+
+/* ---------------- small screens ---------------- */
+@media (max-width: 380px) {
+  html body.GBGM .sh h2 {
+    font-size: 16px !important;
+  }
+  html body.GBGM .hfb {
+    height: 44px !important;
+    font-size: 13px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html body.GBGM .sq,
+  html body.GBGM .dots button {
+    transition: none !important;
+  }
+}

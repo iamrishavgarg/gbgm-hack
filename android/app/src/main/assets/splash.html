@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#04080d">
+<title>GBGM Hack</title>
+<style>
+:root{
+  --bg:#04080d; --mint:#31e6a1; --mint2:#0bbf7a; --gold:#ffc857;
+  --violet:#7c5cff; --text:#f4f8fb; --muted:#8b9db3;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden}
+body{
+  display:grid;place-items:center;color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  background:
+    radial-gradient(80% 55% at 12% 6%,rgba(49,230,161,.22),transparent 60%),
+    radial-gradient(70% 55% at 92% 0%,rgba(124,92,255,.24),transparent 58%),
+    radial-gradient(60% 50% at 50% 110%,rgba(255,200,87,.10),transparent 62%),
+    var(--bg);
+}
+.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.ambient:before,.ambient:after{
+  content:"";position:absolute;left:50%;top:48%;width:72vmax;height:72vmax;
+  transform:translate(-50%,-50%);border-radius:50%;
+  border:1px solid rgba(49,230,161,.13);
+  animation:orbit 22s linear infinite;
+}
+.ambient:after{
+  width:92vmax;height:92vmax;border-style:dashed;
+  border-color:rgba(124,92,255,.14);animation-direction:reverse;animation-duration:38s;
+}
+.grid{
+  position:absolute;inset:0;opacity:.11;background:
+    linear-gradient(rgba(255,255,255,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.08) 1px,transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(ellipse at center,#000 0%,transparent 72%);
+  mask-image:radial-gradient(ellipse at center,#000 0%,transparent 72%);
+}
+.glow{
+  position:absolute;left:50%;top:36%;width:300px;height:300px;border-radius:50%;
+  transform:translate(-50%,-50%);background:rgba(49,230,161,.18);
+  filter:blur(80px);animation:breathe 3.6s ease-in-out infinite;
+}
+.shell{
+  position:relative;z-index:2;width:min(89vw,430px);padding:28px 24px 22px;
+  text-align:center;border:1px solid rgba(255,255,255,.12);border-radius:28px;
+  background:linear-gradient(145deg,rgba(255,255,255,.075),rgba(255,255,255,.018) 46%,rgba(49,230,161,.035));
+  box-shadow:0 30px 90px rgba(0,0,0,.7),0 0 38px rgba(49,230,161,.10),inset 0 1px rgba(255,255,255,.10);
+  -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  animation:cardIn .8s cubic-bezier(.2,.8,.2,1) both;
+}
+.topline{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;color:#9fb4c7;font-size:9px;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+.live{display:inline-flex;align-items:center;gap:6px;color:#d9fff1}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);animation:blink 1.5s ease-in-out infinite}
+.logo{font-size:52px;line-height:1;font-weight:950;letter-spacing:-2.6px;background:linear-gradient(100deg,#fff 4%,#c7ffea 52%,var(--mint) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 8px 26px rgba(49,230,161,.18))}
+.badge{display:inline-flex;align-items:center;gap:8px;margin-top:13px;padding:6px 12px;border-radius:999px;border:1px solid rgba(255,200,87,.30);background:rgba(255,200,87,.08);color:#ffe3a3;font-size:9px;font-weight:800;letter-spacing:.18em;text-transform:uppercase}
+.badge i{width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+h1{margin:18px 0 0;font-size:26px;letter-spacing:-.8px;font-weight:850;color:#fff}
+.sub{margin:7px 0 22px;color:var(--muted);font-size:12px;letter-spacing:.03em}
+.loader-box{padding:16px 15px 13px;border:1px solid rgba(255,255,255,.08);border-radius:18px;background:rgba(0,0,0,.26);text-align:left}
+.loader-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:#b9c8d8;font-weight:700}
+#status{color:#c7ffea;font-weight:800}
+.track{height:6px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden;position:relative}
+.progress{height:100%;width:0;border-radius:999px;background:linear-gradient(90deg,var(--mint2),var(--mint),#b6ffe3);box-shadow:0 0 18px rgba(49,230,161,.45);transition:width .18s ease}
+.track:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 15%,rgba(255,255,255,.35) 50%,transparent 80%);transform:translateX(-100%);animation:sheen 2s linear infinite}
+.percent{margin-top:9px;text-align:right;font-size:11px;color:#d9fff1;font-variant-numeric:tabular-nums}
+.footer{display:flex;justify-content:center;gap:16px;margin-top:18px;color:#6f8194;font-size:8px;letter-spacing:.18em;text-transform:uppercase;font-weight:700}
+.footer span{display:flex;align-items:center;gap:6px}
+.footer i{width:4px;height:4px;border-radius:50%;background:var(--gold)}
+.corner{position:absolute;width:20px;height:20px;border-color:rgba(49,230,161,.55);border-style:solid;opacity:.8}
+.c1{top:12px;left:12px;border-width:1px 0 0 1px;border-radius:7px 0 0}
+.c2{top:12px;right:12px;border-width:1px 1px 0 0;border-radius:0 7px 0 0}
+.c3{bottom:12px;left:12px;border-width:0 0 1px 1px;border-radius:0 0 0 7px}
+.c4{bottom:12px;right:12px;border-width:0 1px 1px 0;border-radius:0 0 7px}
+@keyframes orbit{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes breathe{0%,100%{opacity:.55;scale:.92}50%{opacity:1;scale:1.1}}
+@keyframes blink{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes sheen{to{transform:translateX(100%)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(20px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:380px){.shell{padding:24px 18px 20px}.logo{font-size:46px}h1{font-size:23px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ambient"><div class="grid"></div><div class="glow"></div></div>
+<div class="shell">
+  <span class="corner c1"></span><span class="corner c2"></span><span class="corner c3"></span><span class="corner c4"></span>
+  <div class="topline"><span>GBGM PRIVATE</span><span class="live"><i class="dot"></i>SECURE</span></div>
+  <div class="logo">GBGM</div>
+  <div class="badge"><i></i>HACK MODE · v2.0</div>
+  <h1>Aurora Access</h1>
+  <p class="sub">Register · Deposit · Unlock</p>
+
+  <div class="loader-box">
+    <div class="loader-head"><span>SYSTEM</span><span id="status">Initializing secure session</span></div>
+    <div class="track"><div class="progress" id="bar"></div></div>
+    <div class="percent" id="pct">0%</div>
+  </div>
+
+  <div class="footer"><span><i></i>18+</span><span><i></i>Play responsibly</span></div>
+</div>
+
+<script>
+(function () {
+  var stages = [
+    [0, 'Initializing secure session'],
+    [30, 'Checking registration link'],
+    [58, 'Loading aurora panel'],
+    [82, 'Preparing audio engine'],
+    [100, 'Ready to launch']
+  ];
+  var v = 0, bar = document.getElementById('bar'), pct = document.getElementById('pct'), status = document.getElementById('status');
+  function stage(n) {
+    var s = stages[0][1];
+    for (var i = 0; i < stages.length; i++) if (n >= stages[i][0]) s = stages[i][1];
+    status.textContent = s;
+  }
+  function done() {
+    try { if (window.GBGMSplash && window.GBGMSplash.done) window.GBGMSplash.done(); } catch (e) {}
+  }
+  var timer = setInterval(function () {
+    v = Math.min(100, v + (v < 40 ? 3 : v < 80 ? 2 : 1));
+    bar.style.width = v + '%';
+    pct.textContent = v + '%';
+    stage(v);
+    if (v >= 100) {
+      clearInterval(timer);
+      status.textContent = 'Ready to launch';
+      setTimeout(done, 280);
+    }
+  }, 55);
+  /* agar bridge na mile to bhi stuck na ho */
+  setTimeout(done, 4200);
+})();
+</script>
+</body>
+</html>
